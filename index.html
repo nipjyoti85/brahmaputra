@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Brahmaputra — India's premier online marketplace. Shop Electronics, Fashion, Grocery, Local Assam Products and more." />
+  <title>Brahmaputra — India's Premier Online Marketplace</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Config (edit this file to set up Google Sheets) -->
+  <script src="config.js"></script>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+     ============================================================ -->
+<header class="site-header" role="banner">
+
+  <!-- Top bar: logo + search + actions -->
+  <div class="header-top">
+
+    <!-- Logo -->
+    <div class="logo" onclick="window.scrollTo({top:0,behavior:'smooth'})" role="img" aria-label="Brahmaputra home">
+      <div class="logo-icon">🌊</div>
+      <div class="logo-text-wrap">
+        <span class="logo-name">Brahmaputra</span>
+        <span class="logo-tagline">Northeast India's Marketplace</span>
+      </div>
+    </div>
+
+    <!-- Search -->
+    <form class="search-form" id="searchForm" role="search" aria-label="Search products">
+      <select class="search-category" id="searchCategory" aria-label="Filter by category">
+        <!-- Populated by app.js -->
+      </select>
+      <input
+        type="search"
+        class="search-input"
+        id="searchInput"
+        placeholder="Search products, brands and more…"
+        aria-label="Search"
+        autocomplete="off"
+      />
+      <button type="submit" class="search-btn" aria-label="Search">🔍</button>
+    </form>
+
+    <!-- Account + Cart -->
+    <nav class="header-actions" aria-label="Account and cart">
+      <button class="header-btn" aria-label="Sign in" onclick="showToast('Login / Sign-up coming soon!','info')">
+        <span class="icon">👤</span>
+        <span class="label">Sign In</span>
+      </button>
+      <button class="header-btn" aria-label="Wishlist" onclick="showToast('Wishlist coming soon!','info')">
+        <span class="icon">❤️</span>
+        <span class="label">Wishlist</span>
+      </button>
+      <button class="header-btn cart-btn" id="cartToggleBtn" onclick="openCart()" aria-label="Open cart">
+        <span class="icon">🛒</span>
+        <span class="label">Cart</span>
+        <span class="cart-badge" id="cartBadge" style="display:none">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Category navigation bar -->
+  <nav class="header-nav" aria-label="Product categories">
+    <div class="nav-inner" id="categoryNav">
+      <!-- Populated by app.js -->
+    </div>
+  </nav>
+
+</header>
+
+<!-- ============================================================
+     HERO BANNER
+     ============================================================ -->
+<section class="hero" aria-label="Welcome banner">
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="hero-badge">🌊 Northeast India's #1 Marketplace</span>
+      <h1 class="hero-title">
+        Shop Everything,<br>
+        <span>Delivered to Your Door</span>
+      </h1>
+      <p class="hero-desc">
+        From the banks of the Brahmaputra — premium products, local handicrafts,
+        and everyday essentials. Fast delivery across India.
+      </p>
+      <div class="hero-cta">
+        <button class="btn-hero-primary" onclick="heroShopNow()">Shop Now →</button>
+        <button class="btn-hero-outline" onclick="scrollToSection('local-assam')">Explore Local Products</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <span class="number">50,000+</span>
+          <span class="label">Products</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number">2M+</span>
+          <span class="label">Happy Customers</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number">500+</span>
+          <span class="label">Local Artisans</span>
+        </div>
+        <div class="hero-stat">
+          <span class="number">Free</span>
+          <span class="label">Delivery above ₹499</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual grid (hidden on mobile) -->
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-mini-card">
+        <div class="hm-emoji">🧵</div>
+        <div class="hm-name">Muga Silk</div>
+        <div class="hm-price">₹1,299</div>
+      </div>
+      <div class="hero-mini-card">
+        <div class="hm-emoji">🍵</div>
+        <div class="hm-name">Assam Tea</div>
+        <div class="hm-price">₹399</div>
+      </div>
+      <div class="hero-mini-card">
+        <div class="hm-emoji">📺</div>
+        <div class="hm-name">Smart TV</div>
+        <div class="hm-price">₹32,999</div>
+      </div>
+      <div class="hero-mini-card">
+        <div class="hm-emoji">🧺</div>
+        <div class="hm-name">Bamboo Basket</div>
+        <div class="hm-price">₹599</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     OFFERS TICKER
+     ============================================================ -->
+<div class="offers-strip" aria-hidden="true">
+  <div class="offers-track">
+    <!-- Two copies for seamless loop -->
+    <span class="offer-item">🚚 Free Delivery above ₹499</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">🎁 10% off on first order — Use code BRAHMA10</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">🌿 Authentic Local Assam Products available</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">💳 Cash on Delivery available across India</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">⭐ 2 Million+ happy customers served</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">🔄 Easy 7-day returns on all products</span>
+    <span class="offer-sep">|</span>
+    <!-- repeat for seamless scroll -->
+    <span class="offer-item">🚚 Free Delivery above ₹499</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">🎁 10% off on first order — Use code BRAHMA10</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">🌿 Authentic Local Assam Products available</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">💳 Cash on Delivery available across India</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">⭐ 2 Million+ happy customers served</span>
+    <span class="offer-sep">|</span>
+    <span class="offer-item">🔄 Easy 7-day returns on all products</span>
+    <span class="offer-sep">|</span>
+  </div>
+</div>
+
+<!-- ============================================================
+     MAIN CONTENT
+     ============================================================ -->
+<main id="mainContent">
+
+  <!-- Search info bar -->
+  <div class="container">
+    <div class="search-info" id="searchInfo"></div>
+  </div>
+
+  <!-- Categories overview -->
+  <section class="section-wrap" id="categoriesSection" aria-label="Product categories">
+    <div class="container">
+      <div class="section-title-row">
+        <h2 class="section-heading"><span class="s-icon">🏪</span>Shop by Category</h2>
+      </div>
+      <div class="section-bar"></div>
+      <div class="categories-grid" id="categoriesGrid">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- All product sections (one per category) -->
+  <div id="productSections">
+    <!-- Populated by app.js -->
+  </div>
+
+</main>
+
+<!-- ============================================================
+     FOOTER
+     ============================================================ -->
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <span class="fb-logo">🌊 Brahmaputra</span>
+        <p>
+          India's premier online marketplace celebrating the spirit of Northeast India.
+          We connect buyers with local artisans, farmers, and businesses across Assam and beyond.
+        </p>
+        <div class="footer-socials">
+          <div class="social-btn" title="Facebook" onclick="showToast('Coming soon!')">📘</div>
+          <div class="social-btn" title="Instagram" onclick="showToast('Coming soon!')">📸</div>
+          <div class="social-btn" title="Twitter/X" onclick="showToast('Coming soon!')">🐦</div>
+          <div class="social-btn" title="YouTube" onclick="showToast('Coming soon!')">▶️</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Get to Know Us</h4>
+        <ul>
+          <li><a onclick="showToast('Page coming soon!')">About Brahmaputra</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Careers</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Press Releases</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Sell on Brahmaputra</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Sustainability</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Customer Service</h4>
+        <ul>
+          <li><a onclick="showToast('Page coming soon!')">Help Center</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Returns & Refunds</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Track Your Order</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Contact Us</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Report a Problem</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Make Money With Us</h4>
+        <ul>
+          <li><a onclick="showToast('Page coming soon!')">Sell Products</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Affiliate Program</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Advertise Products</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Brahmaputra Artisan</a></li>
+          <li><a onclick="showToast('Page coming soon!')">Logistics Partner</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2025 Brahmaputra Marketplace Pvt. Ltd. All rights reserved.</span>
+      <span>Made with ❤️ in Assam, India &nbsp;|&nbsp; Privacy Policy &nbsp;|&nbsp; Terms of Service</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================
+     CART SIDEBAR
+     ============================================================ -->
+<div class="cart-overlay" id="cartOverlay" role="presentation"></div>
+
+<aside class="cart-sidebar" id="cartSidebar" aria-label="Shopping cart" role="dialog">
+  <div class="cart-head">
+    <h2>🛒 Your Cart</h2>
+    <button class="cart-close-btn" onclick="closeCart()" aria-label="Close cart">✕</button>
+  </div>
+
+  <div class="cart-items-list" id="cartItemsList" role="list">
+    <!-- Populated by app.js -->
+  </div>
+
+  <div class="cart-foot" id="cartFoot" style="display:none">
+    <div class="cart-summary-rows">
+      <div class="cs-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="cs-row">
+        <span>Delivery</span>
+        <span id="cartDelivery">₹49</span>
+      </div>
+      <div class="cs-row free" id="cartFreeDelivery"></div>
+    </div>
+    <div class="cs-total">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="btn-checkout" onclick="openCheckout()">
+      🏷️ Proceed to Checkout
+    </button>
+    <button class="btn-clear-cart" onclick="clearCart()">🗑 Clear Cart</button>
+  </div>
+</aside>
+
+<!-- ============================================================
+     CHECKOUT MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+  <div class="checkout-modal">
+
+    <div class="modal-head">
+      <h2>🏷️ Checkout</h2>
+      <button class="modal-close" onclick="closeCheckout()" aria-label="Close checkout">✕</button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Order summary -->
+      <div class="order-summary-box">
+        <h3>📦 Order Summary</h3>
+        <div id="orderSummaryItems"><!-- Populated by app.js --></div>
+        <div class="os-total-row">
+          <span>Total Payable</span>
+          <span id="orderSummaryTotal">₹0</span>
+        </div>
+      </div>
+
+      <!-- Checkout form -->
+      <form id="checkoutForm" novalidate>
+
+        <!-- Customer details -->
+        <div class="form-section-title">👤 Delivery Details</div>
+
+        <div class="form-group">
+          <label for="co-name">Full Name <span class="req">*</span></label>
+          <input type="text" id="co-name" class="form-control" placeholder="e.g. Rani Das" required />
+          <div class="field-err" id="err-name"></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="co-phone">Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="co-phone" class="form-control" placeholder="10-digit number" maxlength="10" required />
+            <div class="field-err" id="err-phone"></div>
+          </div>
+          <div class="form-group">
+            <label for="co-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="co-email" class="form-control" placeholder="you@example.com" required />
+            <div class="field-err" id="err-email"></div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="co-address">Delivery Address <span class="req">*</span></label>
+          <textarea id="co-address" class="form-control" rows="3"
+            placeholder="House/Flat No., Street, City, State, PIN code" required></textarea>
+          <div class="field-err" id="err-address"></div>
+        </div>
+
+        <!-- Payment method -->
+        <div class="form-section-title">💳 Payment Method</div>
+
+        <div class="payment-grid">
+          <div class="payment-opt" data-method="cod" onclick="selectPayment('cod')">
+            <input type="radio" name="payment" value="cod" />
+            <span class="po-icon">💵</span>
+            <div>
+              <div class="po-label">Cash on Delivery</div>
+              <div class="po-sub">Pay when order arrives</div>
+            </div>
+          </div>
+          <div class="payment-opt" data-method="upi" onclick="selectPayment('upi')">
+            <input type="radio" name="payment" value="upi" />
+            <span class="po-icon">📲</span>
+            <div>
+              <div class="po-label">UPI Payment</div>
+              <div class="po-sub">Pay via any UPI app</div>
+            </div>
+          </div>
+        </div>
+        <div class="field-err" id="err-payment"></div>
+
+        <button type="submit" class="btn-place-order" id="btnPlaceOrder">
+          ✅ Place Order
+        </button>
+
+      </form>
+    </div><!-- /modal-body -->
+  </div><!-- /checkout-modal -->
+</div><!-- /modal-overlay -->
+
+<!-- ============================================================
+     SUCCESS OVERLAY
+     ============================================================ -->
+<div class="success-overlay" id="successOverlay" role="dialog" aria-modal="true" aria-label="Order placed">
+  <div class="success-box">
+    <div class="success-anim">🎉</div>
+    <div class="success-title">Order Placed!</div>
+    <p class="success-msg" id="successMsg">
+      Thank you for shopping with Brahmaputra!
+    </p>
+    <div class="success-oid" id="successOrderId"></div>
+    <button class="success-continue" onclick="closeSuccess()">
+      Continue Shopping
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================
+     GLOBAL TOAST
+     ============================================================ -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- App logic -->
+<script src="app.js"></script>
+
+</body>
+</html>
